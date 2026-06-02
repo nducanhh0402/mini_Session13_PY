@@ -26,7 +26,7 @@ Nhập lựa chọn của bạn (1-5): ''').strip()
         case 1:
             print("\n--- [CHECK-IN: ĐĂNG KÝ XE VÀO] ---")
             while True:
-                bien_so = input("Nhập biển số xe: ").strip()
+                bien_so = input("Nhập biển số xe: ").strip().upper() 
                 if not bien_so:
                     print("[Lỗi]: Biển số xe không được để trống!")
                     continue
@@ -44,7 +44,7 @@ Nhập lựa chọn của bạn (1-5): ''').strip()
                 print("[Lỗi]: Loại xe phải là số nguyên 1 (Xe máy) hoặc 2 (Ô tô)!")
 
             while True:
-                gio_vao_input = input("Nhập giờ vào: ").strip()
+                gio_vao_input = input("Nhập giờ vào (0-24): ").strip()
                 if gio_vao_input.isdigit() and 0 <= int(gio_vao_input) <= 24:
                     gio_vao = int(gio_vao_input)
                     break
@@ -69,23 +69,24 @@ Nhập lựa chọn của bạn (1-5): ''').strip()
                 print("-" * 48)
                 for xe in bai_xe:
                     ten_loai_xe = "Xe máy" if xe["type"] == 1 else "Ô tô"
-                    print(f"{xe['id']:<5} | {xe['plate']:<15} | {ten_loai_xe:<10} | {xe['entry_time']:<8}")
+                    print(f"{xe['id']:<5} | {xe['plate']:<15} | {ten_loai_xe:<10} | {xe['entry_time']:<8}h")
 
         case 3:
             print("\n--- [TÌM KIẾM XE] ---")
-            tim_bien_so = input("Nhập biển số xe cần tìm: ").strip()
+            tim_bien_so = input("Nhập biển số xe cần tìm: ").strip().upper()
             if not tim_bien_so:
                 print("[Lỗi]: Từ khóa tìm kiếm không được để trống!")
                 continue
             xe_tim_thay = next((xe for xe in bai_xe if xe["plate"] == tim_bien_so), None)
             if xe_tim_thay:
-                print(f"Thông tin chi tiết: {xe_tim_thay}")
+                ten_loai_xe = "Xe máy" if xe_tim_thay["type"] == 1 else "Ô tô"
+                print(f"-> Tìm thấy xe ID {xe_tim_thay['id']}: Loại xe: {ten_loai_xe} | Giờ vào: {xe_tim_thay['entry_time']}h")
             else:
                 print(f"[Lỗi / ERR-04]: Không tìm thấy biển số {tim_bien_so} trong hệ thống!")
 
         case 4:
             print("\n--- [CHECK-OUT: XỬ LÝ XE RA & TÍNH PHÍ] ---")
-            out_bien_so = input("Nhập biển số xe cần ra: ").strip()
+            out_bien_so = input("Nhập biển số xe cần ra: ").strip().upper()
             if not out_bien_so:
                 print("[Lỗi]: Biển số xe không được để trống!")
                 continue
@@ -96,19 +97,24 @@ Nhập lựa chọn của bạn (1-5): ''').strip()
 
             while True:
                 gio_ra_input = input("Nhập giờ ra: ").strip()
-                # Áp dụng cách check .isdigit() cho giờ ra
                 if gio_ra_input.isdigit() and int(gio_ra_input) >= xe_out["entry_time"] and int(gio_ra_input) <= 24:
                     gio_ra = int(gio_ra_input)
                     break
-                print(f"[Lỗi]: Giờ ra phải là số nguyên hợp lệ và lớn hơn hoặc bằng giờ vào ({xe_out['entry_time']})!")
+                print(f"[Lỗi]: Giờ ra phải từ {xe_out['entry_time']}h đến 24h!")
 
             thoi_gian_gui = gio_ra - xe_out["entry_time"]
+            
+            if thoi_gian_gui == 0:
+                thoi_gian_gui = 1
+                
             don_gia = GIA_XE_MAY if xe_out["type"] == 1 else GIA_O_TO
             tong_phi = thoi_gian_gui * don_gia
 
-            print(f"Tổng phí phải trả: {tong_phi} VND")
+            print(f"Thời gian gửi: {thoi_gian_gui} giờ")
+            print(f"Tổng phí phải trả: {tong_phi:,} VND")
+            
             bai_xe.remove(xe_out)
-            print(f"[Thành công]: Đã xóa xe ID {xe_out['id']} thành công!")
+            print(f"[Thành công]: Đã xóa xe ID {xe_out['id']} ra khỏi hệ thống!")
 
         case 5:
             print("\n[Hệ thống]: Đang thoát chương trình. Tạm biệt!")
