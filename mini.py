@@ -14,7 +14,7 @@ while True:
 4. Check-out (Xử lý xe ra & Tính phí)
 5. Thoát chương trình
 ======================================
-Nhập lựa chọn của bạn (1-5): ''').strip()
+Nhập lựa chọn của bạn (1-5): ''')
 
     if choice_input.isdigit():
         choice = int(choice_input) 
